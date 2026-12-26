@@ -1,0 +1,14 @@
+/* Tailwind v4: import setelah tailwindcss */
+@theme {
+  --color-qrave-orange: #F45A25;
+  --color-qrave-orange-dark: #C2410C;
+  --color-qrave-navy: #151923;
+  --color-qrave-slate: #64748B;
+  --color-qrave-mist: #F4F5F7;
+  --color-qrave-white: #FFFFFF;
+  --color-qrave-success: #15803D;
+  --color-qrave-warning: #B45309;
+  --color-qrave-danger: #B91C1C;
+  --font-heading: "Poppins", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
