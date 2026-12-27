@@ -9,13 +9,7 @@ import {
 import { BusinessValues, OutletValues } from "../schema";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Spinner } from "@/components/ui/spinner";
-import {
-  AlertCircle,
-  Building,
-  ChevronLeft,
-  Edit,
-  Store,
-} from "lucide-react";
+import { AlertCircle, Building, ChevronLeft, Edit, Store } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 import { getErrorMessage } from "@/lib/server-error";
@@ -113,7 +107,11 @@ const OnboardingReviewCard: React.FC<OnboardingReviewCardProps> = (props) => {
                 <Button
                   size={"sm"}
                   onClick={() => router.push("/onboarding?step=business")}
-                  disabled={props.isPendingBusiness || props.isPendingOutlet}
+                  disabled={
+                    props.isPendingBusiness ||
+                    props.isPendingOutlet ||
+                    !!props.outletError
+                  }
                 >
                   <Edit /> Ubah
                 </Button>
@@ -205,9 +203,11 @@ const OnboardingReviewCard: React.FC<OnboardingReviewCardProps> = (props) => {
             </Button>
             <Button
               disabled={props.isPendingBusiness || props.isPendingOutlet}
-              onClick={props.onSubmit}
+              onClick={props.outletError ? props.onRetryOutlet : props.onSubmit}
             >
-              Buat Bisnis dan Outlet
+              {props.outletError
+                ? "Buat Outlet lagi"
+                : "Buat Bisnis dan Outlet"}
             </Button>
           </div>
         </div>

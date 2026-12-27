@@ -78,7 +78,7 @@ const DashboardFooter: React.FC<DashboardFooterProps> = ({
                   <div className="grid min-w-0 text-left text-sm leading-tight">
                     <p className="truncate font-medium">{me?.name ?? "Memuat..."}</p>
                     <p className="truncate text-muted-foreground">
-                      {ROLE_LABELS[role]}
+                      {role}
                     </p>
                   </div>
                 </SidebarMenuButton>
