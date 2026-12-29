@@ -1,21 +1,26 @@
 import { z } from "zod";
 
+const optionalText = (max: number) =>
+  z
+    .string()
+    .trim()
+    .max(max, `Maksimal ${max} karakter`)
+    .transform((v) => v || undefined);
+
 export const businessSchema = z.object({
   name: z
     .string()
     .trim()
     .min(2, "Nama bisnis minimal 2 karakter")
     .max(100, "Nama bisnis maksimal 100 karakter"),
-
-  legalName: z.string().optional(),
-
-  phone: z.string().optional(),
-
+  legalName: optionalText(150),
+  phone: optionalText(30),
   email: z
-    .union([z.literal(""), z.string().email("Format email tidak valid")])
-    .optional(),
-
-  address: z.string().optional(),
+    .string()
+    .trim()
+    .pipe(z.union([z.literal(""), z.email("Format email tidak valid")]))
+    .transform((v) => v || undefined),
+  address: optionalText(500),
 });
 
 export const outletSchema = z.object({
@@ -31,6 +36,7 @@ export const outletSchema = z.object({
   timezone: z.string().default("Asia/Jakarta"),
 });
 
-export type BusinessValues = z.infer<typeof businessSchema>;
+export type BusinessFormValues = z.input<typeof businessSchema>;
+export type BusinessValues = z.output<typeof businessSchema>;
 export type OutletFormValues = z.input<typeof outletSchema>;
 export type OutletValues = z.output<typeof outletSchema>;

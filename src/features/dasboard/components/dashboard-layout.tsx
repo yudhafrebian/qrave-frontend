@@ -43,7 +43,8 @@ function DashboardLayout({
   const title = business?.name ?? summary?.name;
 
   const isOutletStaff = !business && Boolean(outletRole);
-  const showError = isError && !isOutletStaff && !isLoadingBusinesses;
+  const showError =
+    isError && !isOutletStaff && !isLoadingBusinesses && !business;
 
   return (
     <SidebarProvider>
@@ -68,7 +69,11 @@ function DashboardLayout({
           </span>
         </header>
         <div className="flex-1 p-6">
-          {showError ? <ErrorState error={error} onRetry={refetch} /> : children}
+          {showError ? (
+            <ErrorState error={error} onRetry={refetch} />
+          ) : (
+            children
+          )}
         </div>
       </SidebarInset>
     </SidebarProvider>

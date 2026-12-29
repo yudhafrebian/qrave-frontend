@@ -33,13 +33,6 @@ import Link from "next/link";
 import { useState } from "react";
 import type { DashboardRole } from "./nav-content";
 
-const ROLE_LABELS: Record<DashboardRole, string> = {
-  OWNER: "Pemilik",
-  ADMIN: "Admin",
-  MANAGER: "Manajer",
-  CASHIER: "Kasir",
-  KITCHEN_STAFF: "Staf Dapur",
-};
 
 interface DashboardFooterProps {
   businessId: string;

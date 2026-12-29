@@ -17,53 +17,65 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { BusinessDetail } from "@/features/business/api/business.api";
+import { BusinessDetail, useUpdateBusiness } from "@/features/business";
+import {
+  UpdateBusinessFormValues,
+  UpdateBusinessPayload,
+  updateBusinessSchema,
+} from "@/features/business/schema";
+import { setServerError } from "@/lib/server-error";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Edit } from "lucide-react";
-import { useEffect, useState } from "react";
+import {  useState } from "react";
 import { useForm } from "react-hook-form";
 
 interface BusinessInfoCardProps {
   business: BusinessDetail | undefined;
 }
 
+const toFormValues = (b?: BusinessDetail): UpdateBusinessFormValues => ({
+  name: b?.name ?? "",
+  legalName: b?.legalName ?? "",
+  phone: b?.phone ?? "",
+  email: b?.email ?? "",
+  address: b?.address ?? "",
+});
+
 const BusinessInfoCard: React.FC<BusinessInfoCardProps> = (props) => {
   const [isEditable, setIsEditable] = useState<boolean>(false);
+
+  const { handleUpdate, isPending } = useUpdateBusiness();
 
   const {
     register,
     reset,
+    setError,
+    handleSubmit,
     formState: { errors },
-  } = useForm<BusinessDetail>({
-    defaultValues: props.business,
+  } = useForm<UpdateBusinessFormValues, unknown, UpdateBusinessPayload>({
+    resolver: zodResolver(updateBusinessSchema),
+    values: toFormValues(props.business),
   });
 
-useEffect(() => {
-  if (props.business) {
-    reset({
-      ...props.business,
-      name: props.business.name ?? "",
-      legalName: props.business.legalName ?? "",
-      phone: props.business.phone ?? "",
-      email: props.business.email ?? "",
-      address: props.business.address ?? "",
-    });
-  }
-}, [props.business, reset]);
+  const onSubmit = (payload: UpdateBusinessPayload) => {
+    if (!props.business) return;
 
-const handleCancel = () => {
-  if (!props.business) return;
+    handleUpdate(
+      { businessId: props.business.id, payload },
+      {
+        onSuccess: () => setIsEditable(false),
+        onError: (error) =>
+          setServerError(error, setError, {
+            fields: ["name", "legalName", "phone", "email", "address"],
+          }),
+      },
+    );
+  };
 
-  reset({
-    ...props.business,
-    name: props.business.name ?? "",
-    legalName: props.business.legalName ?? "",
-    phone: props.business.phone ?? "",
-    email: props.business.email ?? "",
-    address: props.business.address ?? "",
-  });
-
-  setIsEditable(false);
-};
+  const handleCancel = () => {
+    reset(toFormValues(props.business));
+    setIsEditable(false);
+  };
 
   if (!props.business) return null;
   return (
@@ -80,59 +92,64 @@ const handleCancel = () => {
         </CardAction>
       </CardHeader>
       <CardContent>
-        <form>
-          <FieldSet className="w-3/4">
+        <form onSubmit={handleSubmit(onSubmit)} noValidate>
+          <FieldSet className="w-3/4" disabled={!isEditable || isPending}>
             <FieldGroup className="grid grid-cols-2">
               <Field data-invalid={!!errors.name}>
                 <FieldLabel>Nama Bisnis</FieldLabel>
-                <Input {...register("name")} disabled={!isEditable} />
-                {/* <FieldError errors={errors.name} /> */}
+                <Input {...register("name")} />
+                <FieldError errors={[errors.name]} />
               </Field>
 
               <Field data-invalid={!!errors.legalName}>
                 <FieldLabel>Nama Legal Bisnis</FieldLabel>
-                <Input {...register("legalName")} disabled={!isEditable} />
-                {/* <FieldError errors={errors.name} /> */}
+                <Input {...register("legalName")} />
+                <FieldError errors={[errors.legalName]} />
               </Field>
 
               <Field data-invalid={!!errors.phone}>
                 <FieldLabel>Nomor Telepon</FieldLabel>
-                <Input {...register("phone")} disabled={!isEditable} />
-                {/* <FieldError errors={errors.name} /> */}
+                <Input {...register("phone")} />
+                <FieldError errors={[errors.phone]} />
               </Field>
 
               <Field data-invalid={!!errors.email}>
                 <FieldLabel>Email Bisnis</FieldLabel>
-                <Input {...register("email")} disabled={!isEditable} />
-                {/* <FieldError errors={errors.name} /> */}
+                <Input {...register("email")} />
+                <FieldError errors={[errors.email]} />
               </Field>
             </FieldGroup>
             <FieldGroup>
               <Field data-invalid={!!errors.address}>
                 <FieldLabel>Alamat</FieldLabel>
-                <Textarea {...register("address")} disabled={!isEditable} />
+                <Textarea {...register("address")} />
+                <FieldError errors={[errors.address]} />
               </Field>
             </FieldGroup>
 
+            <FieldError errors={[errors.root]} />
+          </FieldSet>
+          <div className="mt-4 flex gap-2">
             {!isEditable ? (
-              <div>
-                <Button type="button" onClick={() => setIsEditable(true)}>
-                  <Edit /> Ubah data
-                </Button>
-              </div>
+              <Button type="button" onClick={() => setIsEditable(true)}>
+                <Edit /> Ubah data
+              </Button>
             ) : (
-              <div className="flex gap-2">
+              <>
                 <Button
-                  variant={"destructive"}
                   type="button"
+                  variant="destructive"
                   onClick={handleCancel}
+                  disabled={isPending}
                 >
                   Batal
                 </Button>
-                <Button type="submit">Ubah</Button>
-              </div>
+                <Button type="submit" disabled={isPending}>
+                  {isPending ? "Menyimpan..." : "Simpan Perubahan"}
+                </Button>
+              </>
             )}
-          </FieldSet>
+          </div>
         </form>
       </CardContent>
     </Card>

@@ -5,10 +5,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useBusiness } from "@/features/business";
 import BusinessInfoCard from "./business-info-card";
 import OutletInfoCard from "./outlet-info-card";
+import TaxCard from "./tax-card";
+import ReceiptCard from "./receipt-card";
 
-interface SettingsPageProps {}
-
-const SettingsPage: React.FC<SettingsPageProps> = (props) => {
+const SettingsPage = () => {
   const { business, isLoading, isError, error, refetch } = useBusiness();
 
   if (isLoading) {
@@ -19,7 +19,7 @@ const SettingsPage: React.FC<SettingsPageProps> = (props) => {
     );
   }
 
-  if (isError) {
+  if (isError && !business) {
     return (
       <div>
         <p>{error?.message ?? "Gagal memuat informasi bisnis."}</p>
@@ -42,7 +42,7 @@ const SettingsPage: React.FC<SettingsPageProps> = (props) => {
           <TabsTrigger value="business">Profil Bisnis</TabsTrigger>
           <TabsTrigger value="outlets">Outlet</TabsTrigger>
           <TabsTrigger value="tax">Pajak & Service Charge</TabsTrigger>
-          <TabsTrigger value="struck">Struk</TabsTrigger>
+          <TabsTrigger value="receipt">Struk</TabsTrigger>
         </TabsList>
         <TabsContent value="business">
           <BusinessInfoCard business={business} />
@@ -50,8 +50,12 @@ const SettingsPage: React.FC<SettingsPageProps> = (props) => {
         <TabsContent value="outlets">
           <OutletInfoCard business={business} />
         </TabsContent>
-        <TabsContent value="tax">pajak</TabsContent>
-        <TabsContent value="struck">struk</TabsContent>
+        <TabsContent value="tax">
+          <TaxCard business={business} />
+        </TabsContent>
+        <TabsContent value="receipt">
+          <ReceiptCard business={business} />
+        </TabsContent>
       </Tabs>
     </div>
   );
