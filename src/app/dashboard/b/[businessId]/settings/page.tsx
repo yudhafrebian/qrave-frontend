@@ -1,10 +1,7 @@
 import { SettingsPage } from "@/features/settings"
 
-interface PageProps {
-  
-}
 
-const Page: React.FC<PageProps> = (props) => {
+const Page = () => {
   return (
     <SettingsPage />
   )

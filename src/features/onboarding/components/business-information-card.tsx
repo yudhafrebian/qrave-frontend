@@ -9,7 +9,7 @@ import {
   FieldSet,
 } from "@/components/ui/field";
 import { useForm } from "react-hook-form";
-import { businessSchema, BusinessValues } from "../schema";
+import { BusinessFormValues, businessSchema, BusinessValues } from "../schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -28,7 +28,7 @@ const BusinessInformationCard: React.FC<BusinessInformationCardProps> = (
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<BusinessValues>({
+  } = useForm<BusinessFormValues, unknown, BusinessValues>({
     resolver: zodResolver(businessSchema),
     defaultValues: props.defaultValues ?? {
       name: "",
