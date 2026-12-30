@@ -15,3 +15,5 @@ export {
   useUpdateOutletMutation,
   useUpdateOutletReceiptSettingMutation,
 } from "./api/outlets.mutation";
+
+export { default as OutletsPage } from "./components/page";

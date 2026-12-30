@@ -1,10 +1,7 @@
-import { SettingsPage } from "@/features/settings"
-
+import { SettingsPage } from "@/features/settings";
 
 const Page = () => {
-  return (
-    <SettingsPage />
-  )
-}
+  return <SettingsPage />;
+};
 
-export default Page
+export default Page;
