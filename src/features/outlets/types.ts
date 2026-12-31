@@ -47,3 +47,5 @@ export interface ReceiptPreview {
   paperWidth: PaperWidth;
   charsPerLine: number;
 }
+
+export type SheetMode = "detail" | "edit" | "create" | null

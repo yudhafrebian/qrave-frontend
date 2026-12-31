@@ -3,19 +3,21 @@
 import { createColumnHelper } from "@tanstack/react-table";
 
 import { type DataTableFeatures } from "../libs/data-table-features";
-import { Outlet } from "../types";
+import { Outlet, SheetMode } from "../types";
 import { Badge } from "@/components/ui/badge";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Button } from "@/components/ui/button";
+import { Edit, Eye, MoreHorizontal, MoreVertical, Power } from "lucide-react";
+import SheetContainer from "./sheet-edit-outlet";
+import { useState } from "react";
+import SheetDetailOutlet from "./sheet-detail-outlet";
+import TableAction from "./table-action";
 
-// This type is used to define the shape of our data.
-// You can use a Zod schema here if you want.
-export type Payment = {
-  id: string;
-  amount: number;
-  status: "pending" | "processing" | "success" | "failed";
-  email: string;
-};
-
-// Use `accessor` for data columns and `display` for columns without one.
 const columnHelper = createColumnHelper<DataTableFeatures, Outlet>();
 
 export const columns = columnHelper.columns([
@@ -42,8 +44,9 @@ export const columns = columnHelper.columns([
       );
     },
   }),
-//   columnHelper.display({
-//     id: "actions",
-//     cell:
-//   })
+  columnHelper.display({
+    id: "actions",
+    header: "Aksi",
+    cell: ({ row }) => <TableAction outlet={row.original} />,
+  }),
 ]);

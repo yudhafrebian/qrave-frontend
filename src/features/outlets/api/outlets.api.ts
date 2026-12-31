@@ -1,6 +1,12 @@
 import { api } from "@/lib/api";
-import { Outlet, OutletChargeSetting, OutletReceiptSetting, ReceiptPreview } from "../types";
 import {
+  Outlet,
+  OutletChargeSetting,
+  OutletReceiptSetting,
+  ReceiptPreview,
+} from "../types";
+import {
+  OutletValues,
   UpdateOutletChargeSettingPayload,
   UpdateOutletPayload,
   UpdateOutletReceiptSettingPayload,
@@ -34,8 +40,12 @@ export const getOutletReceiptSetting = async (
 export const updateOutlet = async (data: {
   outletId: string;
   payload: UpdateOutletPayload;
-}) => {
-  await api.patch(`/outlets/${data.outletId}`, data.payload);
+}): Promise<Outlet> => {
+  const res = await api.patch<{ data: Outlet }>(
+    `/outlets/${data.outletId}`,
+    data.payload,
+  );
+  return res.data.data;
 };
 
 export const updateOutletChargeSetting = async (data: {
@@ -64,5 +74,27 @@ export const previewOutletReceipt = async (data: {
     `/outlets/${data.outletId}/receipt-setting/preview`,
     data.payload,
   );
+  return res.data.data;
+};
+
+export const updateOutletStatus = async (data: {
+  businessId: string;
+  outletId: string;
+  payload: {
+    active: boolean;
+  };
+}): Promise<Outlet> => {
+  const res = await api.patch<{ data: Outlet }>(
+    `/businesses/${data.businessId}/outlets/${data.outletId}/status`,
+    data.payload,
+  );
+  return res.data.data;
+};
+
+export const createOutlet = async (
+  payload: OutletValues,
+  businessId: string,
+): Promise<Outlet> => {
+  const res = await api.post<{data: Outlet}>(`/businesses/${businessId}/outlets`, payload);
   return res.data.data;
 };

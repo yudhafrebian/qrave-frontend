@@ -89,3 +89,20 @@ export type ReceiptSettingFormValues = z.input<
 export type UpdateOutletReceiptSettingPayload = z.output<
   typeof updateOutletReceiptSettingSchema
 >;
+
+export const outletSchema = z.object({
+  name: z.string().trim().min(1, "Nama outlet wajib diisi"),
+  address: nullableText(500),
+  phone: nullableText(30),
+  code: z
+    .string()
+    .trim()
+    .min(2, "Kode outlet minimal 2 karakter")
+    .max(20, "Kode outlet maksimal 20 karakter")
+    .regex(/^[A-Z0-9-]+$/, "Gunakan huruf kapital, angka, dan tanda hubung"),
+
+  timezone: z.string().default("Asia/Jakarta"),
+});
+
+export type OutletFormValues = z.input<typeof outletSchema>;
+export type OutletValues = z.output<typeof outletSchema>;
