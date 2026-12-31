@@ -72,6 +72,7 @@ const SheetEditOutlet: React.FC<SheetEditOutletProps> = (props) => {
     mutate(
       { outletId: props.outlet.id, payload },
       {
+        onSuccess: () => props.onOpenChange(false),
         onError: (error) => {
           if (error instanceof ApiError && error.code === "conflict") {
             setError("code", { message: "Kode outlet sudah dipakai" });

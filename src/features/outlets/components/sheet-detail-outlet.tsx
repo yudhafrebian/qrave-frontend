@@ -19,7 +19,7 @@ interface SheetDetailOutletProps {
 }
 
 const SheetDetailOutlet: React.FC<SheetDetailOutletProps> = (props) => {
-  const { data } = useGetOutletChargeSetting(props.outlet.id);
+  const { data } = useGetOutletChargeSetting(props.open ? props.outlet.id : "");
 
   const timezoneFormatter = () => {
     switch (props.outlet.timezone) {
@@ -109,7 +109,7 @@ const SheetDetailOutlet: React.FC<SheetDetailOutletProps> = (props) => {
             <p className="text-muted-foreground font-semibold">Alamat</p>
             <p className="text-sm">{props.outlet.address}</p>
           </div>
-
+                
           <Card>
             <CardHeader className="border-b">
               <CardTitle>Ringkasan Pajak & Layanan</CardTitle>

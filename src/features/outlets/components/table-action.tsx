@@ -52,12 +52,16 @@ const TableAction: React.FC<TableActionProps> = (props) => {
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent>
-          <DropdownMenuItem onClick={() => setMode("detail")}>
-            <Eye /> Lihat Detail
-          </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => setMode("edit")}>
-            <Edit /> Edit
-          </DropdownMenuItem>
+          {props.outlet.active && (
+            <DropdownMenuItem onClick={() => setMode("detail")}>
+              <Eye /> Lihat Detail
+            </DropdownMenuItem>
+          )}
+          {props.outlet.active && (
+            <DropdownMenuItem onClick={() => setMode("edit")}>
+              <Edit /> Edit
+            </DropdownMenuItem>
+          )}
           <DropdownMenuItem
             className={cn(!props.outlet.active && "text-green-600")}
             variant={props.outlet.active ? "destructive" : "default"}
@@ -83,8 +87,6 @@ const TableAction: React.FC<TableActionProps> = (props) => {
           if (!open) setMode(null);
         }}
       />
-
-      
 
       <ConfirmationDialog
         open={openDialog}

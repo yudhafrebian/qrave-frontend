@@ -104,8 +104,5 @@ export const useCreateOutletMutation = () => {
         qc.invalidateQueries({ queryKey: ["businesses"] }),
       ]);
     },
-    onError(error) {
-      toast.error(error.message);
-    },
   });
 };

@@ -203,6 +203,8 @@ const SheetCreateOutlet: React.FC<SheetCreateOutletProps> = (props) => {
 
                 <FieldError errors={[errors.timezone]} />
               </FieldGroup>
+
+              <FieldError errors={[errors.root]} />
             </FieldSet>
           </form>
         </div>

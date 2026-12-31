@@ -9,19 +9,37 @@ import { columns } from "./columns";
 import GenericTooltip from "@/shared/components/generic-tooltip";
 import SheetCreateOutlet from "./sheet-create-outlet";
 import { useState } from "react";
+import { Spinner } from "@/components/ui/spinner";
+import { ErrorState } from "@/components/error-state";
 
-interface OutletsPageProps {}
-
-const OutletsPage: React.FC<OutletsPageProps> = (props) => {
+const OutletsPage = () => {
   const [openSheet, setOpenSheet] = useState<boolean>(false);
   const { businessId, business } = useBusiness();
 
-  const { data: outlets, isPending, isError } = useGetOutletsQuery(businessId);
+  const {
+    data: outlets,
+    isPending,
+    isError,
+    error,
+    refetch,
+  } = useGetOutletsQuery(businessId);
 
   const isReady = !!business && !!outlets;
   const maxOutlets = business?.entitlement.limits.maxOutlets ?? null;
   const activeCount = outlets?.filter((outlet) => outlet.active).length ?? 0;
   const isQuotaFull = maxOutlets !== null && activeCount >= maxOutlets;
+
+  if (isPending) {
+    return (
+      <div className="flex justify-center items-center h-full">
+        <Spinner />
+      </div>
+    );
+  }
+
+  if (isError && !outlets) {
+    return <ErrorState error={error} onRetry={() => void refetch()} />;
+  }
 
   return (
     <>
